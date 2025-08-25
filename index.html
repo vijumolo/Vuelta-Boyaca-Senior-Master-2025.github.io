@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados Vuelta a Boyacá Senior Master 2025</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FF3D00;
+            --secondary: #2979FF;
+            --accent: #00E676;
+            --dark: #263238;
+            --light: #ECEFF1;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --open: #FF3D00;
+            --master-a: #7B1FA2;
+            --master-b: #009688;
+            --master-c: #FF9800;
+            --master-d: #3F51B5;
+            --master-e: #795548;
+            --damas: #E91E63;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .filters {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .filter-group {
+            margin-bottom: 15px;
+        }
+        
+        .filter-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+        
+        .filter-group input, .filter-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .filter-group input:focus, .filter-group select:focus {
+            border-color: var(--secondary);
+            outline: none;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-search {
+            background: var(--secondary);
+            color: white;
+            flex: 1;
+        }
+        
+        .btn-search:hover {
+            background: #1565C0;
+            transform: translateY(-2px);
+        }
+        
+        .btn-clear {
+            background: #ddd;
+            color: var(--dark);
+        }
+        
+        .btn-clear:hover {
+            background: #ccc;
+        }
+        
+        .btn-show-all {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .btn-show-all:hover {
+            background: #00C853;
+        }
+        
+        .results {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        .results-header {
+            background: var(--gradient);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .results-header h2 {
+            font-size: 1.5rem;
+        }
+        
+        .results-content {
+            padding: 20px;
+            overflow-x: auto;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: var(--light);
+            font-weight: bold;
+            color: var(--dark);
+            position: sticky;
+            top: 0;
+        }
+        
+        tr:hover {
+            background-color: rgba(41, 121, 255, 0.05);
+        }
+        
+        .category-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .badge-open {
+            background: var(--open);
+        }
+        
+        .badge-master-a {
+            background: var(--master-a);
+        }
+        
+        .badge-master-b {
+            background: var(--master-b);
+        }
+        
+        .badge-master-c {
+            background: var(--master-c);
+        }
+        
+        .badge-master-d {
+            background: var(--master-d);
+        }
+        
+        .badge-master-e {
+            background: var(--master-e);
+        }
+        
+        .badge-damas {
+            background: var(--damas);
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 30px;
+            color: #757575;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ddd;
+            overflow-x: auto;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        
+        .tab.active {
+            border-bottom: 3px solid var(--secondary);
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .category-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .category-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            opacity: 0.7;
+        }
+        
+        .category-btn.active {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+        
+        .category-btn.open {
+            background: var(--open);
+            color: white;
+        }
+        
+        .category-btn.master-a {
+            background: var(--master-a);
+            color: white;
+        }
+        
+        .category-btn.master-b {
+            background: var(--master-b);
+            color: white;
+        }
+        
+        .category-btn.master-c {
+            background: var(--master-c);
+            color: white;
+        }
+        
+        .category-btn.master-d {
+            background: var(--master-d);
+            color: white;
+        }
+        
+        .category-btn.master-e {
+            background: var(--master-e);
+            color: white;
+        }
+        
+        .category-btn.damas {
+            background: var(--damas);
+            color: white;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #757575;
+            font-size: 0.9rem;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            th, td {
+                padding: 8px 10px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        .export-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: flex-end;
+        }
+        
+        .btn-export {
+            background: #78909C;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .results-count {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Vuelta a Boyacá Senior Master 2025</h1>
+            <p>Resultados oficiales de la competencia - Todos los participantes</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="filters">
+            <div class="filter-grid">
+                <div class="filter-group">
+                    <label for="dorsal">Número de Dorsal</label>
+                    <input type="number" id="dorsal" placeholder="Ej: 10">
+                </div>
+                
+                <div class="filter-group">
+                    <label for="name">Nombre del Ciclista</label>
+                    <input type="text" id="name" placeholder="Ej: ROBERT ANDRES PLAZAS">
+                </div>
+                
+                <div class="filter-group">
+                    <label for="category">Categoría</label>
+                    <select id="category">
+                        <option value="">Todas las categorías</option>
+                        <option value="OPEN">OPEN</option>
+                        <option value="MASTER A">MASTER A</option>
+                        <option value="MASTER B">MASTER B</option>
+                        <option value="MASTER C">MASTER C</option>
+                        <option value="MASTER D">MASTER D</option>
+                        <option value="MASTER E">MASTER E</option>
+                        <option value="DAMAS MASTER">DAMAS MASTER</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="sponsor">Patrocinador/Equipo</label>
+                    <input type="text" id="sponsor" placeholder="Ej: IMPORTACIONES AyS">
+                </div>
+            </div>
+            
+            <div class="buttons">
+                <button class="btn-search" onclick="searchResults()">
+                    <i class="fas fa-search"></i> Buscar Resultados
+                </button>
+                <button class="btn-clear" onclick="clearFilters()">
+                    <i class="fas fa-times"></i> Limpiar Filtros
+                </button>
+                <button class="btn-show-all" onclick="showAllResults()">
+                    <i class="fas fa-list"></i> Mostrar Todos
+                </button>
+            </div>
+        </div>
+        
+        <div class="category-selector">
+            <button class="category-btn open active" onclick="filterByCategory('')">Todas</button>
+            <button class="category-btn open" onclick="filterByCategory('OPEN')">OPEN</button>
+            <button class="category-btn master-a" onclick="filterByCategory('MASTER A')">MASTER A</button>
+            <button class="category-btn master-b" onclick="filterByCategory('MASTER B')">MASTER B</button>
+            <button class="category-btn master-c" onclick="filterByCategory('MASTER C')">MASTER C</button>
+            <button class="category-btn master-d" onclick="filterByCategory('MASTER D')">MASTER D</button>
+            <button class="category-btn master-e" onclick="filterByCategory('MASTER E')">MASTER E</button>
+            <button class="category-btn damas" onclick="filterByCategory('DAMAS MASTER')">DAMAS</button>
+        </div>
+        
+        <div class="results">
+            <div class="results-header">
+                <h2 id="results-title">Todos los Participantes - Clasificación General</h2>
+                <div class="results-count" id="results-count">Cargando...</div>
+            </div>
+            
+            <div class="tabs">
+                <div class="tab active" data-tab="general">General Individual</div>
+                <div class="tab" data-tab="etapa1">Etapa 1 - Circuito</div>
+                <div class="tab" data-tab="etapa2">Etapa 2 - CRI</div>
+            </div>
+            
+            <div class="tab-content active" id="general-content">
+                <div class="results-content">
+                    <table id="general-table">
+                        <thead>
+                            <tr>
+                                <th>Puesto</th>
+                                <th>Dorsal</th>
+                                <th>Nombre</th>
+                                <th>Equipo</th>
+                                <th>Tiempo Final</th>
+                                <th>Diferencia</th>
+                                <th>Categoría</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Los datos se cargarán dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="etapa1-content">
+                <div class="results-content">
+                    <table id="etapa1-table">
+                        <thead>
+                            <tr>
+                                <th>Puesto</th>
+                                <th>Dorsal</th>
+                                <th>Nombre</th>
+                                <th>Equipo</th>
+                                <th>Vueltas</th>
+                                <th>Tiempo</th>
+                                <th>Vel. Prom.</th>
+                                <th>Categoría</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Los datos se cargarán dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="etapa2-content">
+                <div class="results-content">
+                    <table id="etapa2-table">
+                        <thead>
+                            <tr>
+                                <th>Puesto</th>
+                                <th>Dorsal</th>
+                                <th>Nombre</th>
+                                <th>Equipo</th>
+                                <th>Tiempo</th>
+                                <th>Diferencia</th>
+                                <th>Vel. Prom.</th>
+                                <th>Categoría</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Los datos se cargarán dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="export-buttons">
+                <button class="btn-export" onclick="exportToCSV('general-table', 'general.csv')">
+                    <i class="fas fa-download"></i> Exportar General
+                </button>
+                <button class="btn-export" onclick="exportToCSV('etapa1-table', 'etapa1.csv')">
+                    <i class="fas fa-download"></i> Exportar Etapa 1
+                </button>
+                <button class="btn-export" onclick="exportToCSV('etapa2-table', 'etapa2.csv')">
+                    <i class="fas fa-download"></i> Exportar Etapa 2
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>10° Vuelta a Boyacá Senior Master 2025 - Todos los derechos reservados</p>
+            <p>Resultados oficiales proporcionados por la organización del evento</p>
+        </div>
+    </footer>
+
+    <script>
+        // Datos completos de todos los participantes
+        const allData = {
+            general: [
+                // OPEN
+                { puesto: 1, dorsal: 10, nombre: "ROBERT ANDRES PLAZAS FONSECA", equipo: "IMPORTACIONES AyS", tiempoFinal: "1:59:05,030", diferencia: "--", categoria: "OPEN" },
+                { puesto: 2, dorsal: 6, nombre: "Ferney Alexander Lopez Maldonado", equipo: "PR Sogamoso", tiempoFinal: "2:00:08,140", diferencia: "+1:03.110", categoria: "OPEN" },
+                { puesto: 3, dorsal: 11, nombre: "Henry Rosas", equipo: "Independiente", tiempoFinal: "2:00:26,750", diferencia: "+1:21.720", categoria: "OPEN" },
+                { puesto: 4, dorsal: 3, nombre: "Ivan Arturo Ojeda Solano", equipo: "Juanca Punta de Anca", tiempoFinal: "2:00:50,170", diferencia: "+1:45.140", categoria: "OPEN" },
+                { puesto: 5, dorsal: 8, nombre: "SANTIAGO ANDRES ROBAYO JOYA", equipo: "IMPORTACIONES AyS", tiempoFinal: "2:01:14,860", diferencia: "+2:09.830", categoria: "OPEN" },
+                { puesto: 6, dorsal: 1, nombre: "Julian David Garcia Chaparro", equipo: "VHG Bicicletas", tiempoFinal: "2:01:37,680", diferencia: "+2:32.650", categoria: "OPEN" },
+                { puesto: 7, dorsal: 5, nombre: "Diego Fernando Cuervo Niño", equipo: "Juanca Punta de Anca", tiempoFinal: "2:05:10,950", diferencia: "+6:05.920", categoria: "OPEN" },
+                { puesto: 8, dorsal: 9, nombre: "MILLER ESTEBAN PLAZAS", equipo: "IMPORTACIONES AyS", tiempoFinal: "2:06:18,800", diferencia: "+7:13.770", categoria: "OPEN" },
+                { puesto: 9, dorsal: 7, nombre: "Juan Felipe Alfonso Perez", equipo: "Familia Alfonso", tiempoFinal: "2:07:07,600", diferencia: "+8:02.570", categoria: "OPEN" },
+                { puesto: 10, dorsal: 2, nombre: "Sebastian Arevalo Moya", equipo: "Independiente", tiempoFinal: "2:16:47,050", diferencia: "+17:42.020", categoria: "OPEN" },
+
+                // MASTER A
+                { puesto: 1, dorsal: 35, nombre: "Javier Eduardo Gomez Pineda", equipo: "Construcciones Zea", tiempoFinal: "2:01:06,670", diferencia: "--", categoria: "MASTER A" },
+                { puesto: 2, dorsal: 41, nombre: "Gustavo Gonzalez Castillo", equipo: "S&G Bike Kings", tiempoFinal: "2:02:27,800", diferencia: "+1:21.130", categoria: "MASTER A" },
+                { puesto: 3, dorsal: 42, nombre: "Javier Gustavo Castel Segura", equipo: "Team Toony", tiempoFinal: "2:02:35,600", diferencia: "+1:28.930", categoria: "MASTER A" },
+                { puesto: 4, dorsal: 48, nombre: "Ferney Morales", equipo: "Casa Virtual del Soporte", tiempoFinal: "2:03:06,960", diferencia: "+2:00.290", categoria: "MASTER A" },
+                { puesto: 5, dorsal: 33, nombre: "Wilmer Rodriguez Martinez", equipo: "Construcciones Zea", tiempoFinal: "2:03:07,810", diferencia: "+2:01.140", categoria: "MASTER A" },
+                { puesto: 6, dorsal: 34, nombre: "Freddy Camilo Vargas Vargas", equipo: "Construcciones Zea", tiempoFinal: "2:03:23,560", diferencia: "+2:16.890", categoria: "MASTER A" },
+                { puesto: 7, dorsal: 44, nombre: "Ruben Darío Guterrrez Hurtado", equipo: "Club Bike King", tiempoFinal: "2:03:24,330", diferencia: "+2:17.660", categoria: "MASTER A" },
+                { puesto: 8, dorsal: 37, nombre: "Cesar Andres Ospina Arango", equipo: "Anma-Gifs", tiempoFinal: "2:03:57,800", diferencia: "+2:51.130", categoria: "MASTER A" },
+                { puesto: 9, dorsal: 40, nombre: "Eduar Villamil Avila", equipo: "JaguarCars", tiempoFinal: "2:04:00,170", diferencia: "+2:53.500", categoria: "MASTER A" },
+                { puesto: 10, dorsal: 32, nombre: "Luis Fernando Beltran Diaz", equipo: "SuRetro-PowerTeam", tiempoFinal: "2:04:02,170", diferencia: "+2:55.500", categoria: "MASTER A" },
+                { puesto: 11, dorsal: 43, nombre: "Jefferson Andres Solano Vasquez", equipo: "Electro Solano", tiempoFinal: "2:05:51,490", diferencia: "+4:44.820", categoria: "MASTER A" },
+                { puesto: 12, dorsal: 36, nombre: "Robert Alexander Soraca", equipo: "Construcciones Zea", tiempoFinal: "2:06:14,150", diferencia: "+5:07.480", categoria: "MASTER A" },
+                { puesto: 13, dorsal: 31, nombre: "Jefferson Eliecer Gil Palacio", equipo: "El Palacio de las Flores", tiempoFinal: "2:06:47,270", diferencia: "+5:40.600", categoria: "MASTER A" },
+                { puesto: 14, dorsal: 47, nombre: "Uriel Rosas Guterrrez", equipo: "Paramo Cycling", tiempoFinal: "2:16:03,750", diferencia: "+14:57.080", categoria: "MASTER A" },
+                { puesto: 15, dorsal: 39, nombre: "Edisson Gustavo Rincon Zea", equipo: "Caminos de Chamán", tiempoFinal: "2:19:42,410", diferencia: "+18:35.740", categoria: "MASTER A" },
+
+                // MASTER B
+                { puesto: 1, dorsal: 65, nombre: "Julian Danilo Amado", equipo: "S&G Bike Kings", tiempoFinal: "1:52:30,860", diferencia: "--", categoria: "MASTER B" },
+                { puesto: 2, dorsal: 74, nombre: "Fredy Orlando Piamonte Rodríguez", equipo: "Gelehi", tiempoFinal: "1:53:19,190", diferencia: "+0:48.330", categoria: "MASTER B" },
+                { puesto: 3, dorsal: 63, nombre: "Gerardo Sarmiento Rincón", equipo: "Bike King", tiempoFinal: "1:53:37,670", diferencia: "+1:06.810", categoria: "MASTER B" },
+                { puesto: 4, dorsal: 71, nombre: "Alvaro Yesid Crispin Nieto", equipo: "RSC Bike Shop", tiempoFinal: "1:53:59,810", diferencia: "+1:28.950", categoria: "MASTER B" },
+                { puesto: 5, dorsal: 81, nombre: "Oscar Beltran Cubillos", equipo: "Tour&Nativa", tiempoFinal: "1:54:07,400", diferencia: "+1:36.540", categoria: "MASTER B" },
+                { puesto: 6, dorsal: 76, nombre: "Manuel Arnulfo Martínez Adame", equipo: "Asomaster Duitama- Martilujos", tiempoFinal: "1:54:57,730", diferencia: "+2:26.870", categoria: "MASTER B" },
+                { puesto: 7, dorsal: 70, nombre: "Carlos Alberto Blanco Tibaduiza", equipo: "Electro Solano, Joyería Mirage", tiempoFinal: "1:55:04,350", diferencia: "+2:33.490", categoria: "MASTER B" },
+                { puesto: 8, dorsal: 72, nombre: "Rodrigo Rojas Rojas", equipo: "Autos Nel / Panadería Surticroissant", tiempoFinal: "1:55:04,770", diferencia: "+2:33.910", categoria: "MASTER B" },
+                { puesto: 9, dorsal: 38, nombre: "Fabián Adolfo Rincon Alarcon", equipo: "Familia Rincón", tiempoFinal: "1:55:09,390", diferencia: "+2:38.530", categoria: "MASTER B" },
+                { puesto: 10, dorsal: 73, nombre: "Martin Maldonado Nieto", equipo: "Gelehi", tiempoFinal: "1:55:23,390", diferencia: "+2:52.530", categoria: "MASTER B" },
+                { puesto: 11, dorsal: 66, nombre: "Jairo Ernesto Cordoba Correa", equipo: "Lacteos Manuelita MG", tiempoFinal: "1:55:26,910", diferencia: "+2:56.050", categoria: "MASTER B" },
+                { puesto: 12, dorsal: 64, nombre: "Jose Jaime Jerez Buitrago", equipo: "Droguería La Super Rebajas EDQS", tiempoFinal: "1:55:32,830", diferencia: "+3:01.970", categoria: "MASTER B" },
+                { puesto: 13, dorsal: 75, nombre: "Libardo Mancipe Garay", equipo: "Arepas Sumerced", tiempoFinal: "1:55:39,250", diferencia: "+3:08.390", categoria: "MASTER B" },
+                { puesto: 14, dorsal: 82, nombre: "Jesus Alexander Solano Holguín", equipo: "La Fuente Del Buen Sabor", tiempoFinal: "1:55:42,290", diferencia: "+3:11.430", categoria: "MASTER B" },
+                { puesto: 15, dorsal: 62, nombre: "John Alexander Peña Amortegui", equipo: "Team Torabikes", tiempoFinal: "1:55:44,950", diferencia: "+3:14.090", categoria: "MASTER B" },
+                { puesto: 16, dorsal: 77, nombre: "Edwin Hernan Solano Holguín", equipo: "Electro Solano", tiempoFinal: "1:55:48,480", diferencia: "+3:17.620", categoria: "MASTER B" },
+                { puesto: 17, dorsal: 80, nombre: "Victor Alfonso Morales", equipo: "Construcciones Zea", tiempoFinal: "1:55:50,550", diferencia: "+3:19.690", categoria: "MASTER B" },
+                { puesto: 18, dorsal: 69, nombre: "Diego Gil Acero", equipo: "Amigos de las Bielas", tiempoFinal: "1:56:00,120", diferencia: "+3:29.260", categoria: "MASTER B" },
+                { puesto: 19, dorsal: 61, nombre: "Henry Alonso Rosas Camargo", equipo: "Cicloboy", tiempoFinal: "1:56:17,270", diferencia: "+3:46.410", categoria: "MASTER B" },
+                { puesto: 20, dorsal: 79, nombre: "Jhon Edinson Castellanos Bolivar", equipo: "Santa Catalina", tiempoFinal: "1:56:58,790", diferencia: "+4:27.930", categoria: "MASTER B" },
+                { puesto: 21, dorsal: 78, nombre: "Geovany Parra Amaya", equipo: "Panadería Pan y Café Sogamoso", tiempoFinal: "1:57:15,080", diferencia: "+4:44.220", categoria: "MASTER B" },
+                { puesto: 22, dorsal: 83, nombre: "Juan Velazco", equipo: "Surticroissant Panadería", tiempoFinal: "1:58:13,490", diferencia: "+5:42.630", categoria: "MASTER B" },
+                { puesto: 23, dorsal: 68, nombre: "Wilson Martinez Lopez", equipo: "Surticroissant Panadería", tiempoFinal: "2:10:49,570", diferencia: "+18:18.710", categoria: "MASTER B" },
+
+                // MASTER C
+                { puesto: 1, dorsal: 110, nombre: "Flober Peña Peña", equipo: "Team Guerreros Paipa", tiempoFinal: "1:54:12,880", diferencia: "--", categoria: "MASTER C" },
+                { puesto: 2, dorsal: 93, nombre: "Victor Hugo García Serrano", equipo: "VHG Bicicletas", tiempoFinal: "1:54:18,500", diferencia: "+0:05.620", categoria: "MASTER C" },
+                { puesto: 3, dorsal: 108, nombre: "Eliecer Enrique Quiñonez Cañon", equipo: "Gelchi", tiempoFinal: "1:54:46,370", diferencia: "+0:33.490", categoria: "MASTER C" },
+                { puesto: 4, dorsal: 100, nombre: "Marcos Peña", equipo: "100% Amigos de las Bielas", tiempoFinal: "1:54:47,810", diferencia: "+0:34.930", categoria: "MASTER C" },
+                { puesto: 5, dorsal: 114, nombre: "Jhon Willian Barrera Perez", equipo: "Construcciones Zea", tiempoFinal: "1:54:51,070", diferencia: "+0:38.190", categoria: "MASTER C" },
+                { puesto: 6, dorsal: 97, nombre: "Carlos Guauque", equipo: "Construcciones y Remodelaciones", tiempoFinal: "1:55:11,600", diferencia: "+0:58.720", categoria: "MASTER C" },
+                { puesto: 7, dorsal: 101, nombre: "Auli Sanchez", equipo: "Electro Solano. Cicloboy", tiempoFinal: "1:55:34,030", diferencia: "+1:21.150", categoria: "MASTER C" },
+                { puesto: 8, dorsal: 113, nombre: "Alvaro Diego Muñoz Toro", equipo: "Antioquia", tiempoFinal: "1:55:50,880", diferencia: "+1:38.000", categoria: "MASTER C" },
+                { puesto: 9, dorsal: 106, nombre: "Fabio Hernando Arenas Alvarez", equipo: "Gelchi", tiempoFinal: "1:56:00,750", diferencia: "+1:47.870", categoria: "MASTER C" },
+                { puesto: 10, dorsal: 107, nombre: "Jairo Camargo Peña", equipo: "Gelchi", tiempoFinal: "1:56:10,300", diferencia: "+1:57.420", categoria: "MASTER C" },
+                { puesto: 11, dorsal: 96, nombre: "Henry Quintana Torres", equipo: "Gym Legend 360", tiempoFinal: "1:56:28,120", diferencia: "+2:15.240", categoria: "MASTER C" },
+                { puesto: 12, dorsal: 103, nombre: "Henry Rico Mesa", equipo: "Gym Legend 360", tiempoFinal: "1:57:05,910", diferencia: "+2:53.030", categoria: "MASTER C" },
+                { puesto: 13, dorsal: 99, nombre: "Cesar Alfonso Calixto Corredor", equipo: "Talleres Calixto", tiempoFinal: "1:57:33,030", diferencia: "+3:20.150", categoria: "MASTER C" },
+                { puesto: 14, dorsal: 115, nombre: "Edwin Burgos", equipo: "AROMA PU", tiempoFinal: "1:57:37,900", diferencia: "+3:25.020", categoria: "MASTER C" },
+                { puesto: 15, dorsal: 105, nombre: "Leonardo Quijano Brand", equipo: "U.P.T.C Sogamoso", tiempoFinal: "1:57:41,390", diferencia: "+3:28.510", categoria: "MASTER C" },
+                { puesto: 16, dorsal: 111, nombre: "Gustavo Gonzalez Cuervo", equipo: "Electricos Gonzalez", tiempoFinal: "1:57:43,290", diferencia: "+3:30.410", categoria: "MASTER C" },
+                { puesto: 17, dorsal: 92, nombre: "Andrés Quiroga González", equipo: "VIGEVANO", tiempoFinal: "1:57:56,540", diferencia: "+3:43.660", categoria: "MASTER C" },
+                { puesto: 18, dorsal: 98, nombre: "Diego Hernan Pulido", equipo: "TargaBike", tiempoFinal: "1:57:57,260", diferencia: "+3:44.380", categoria: "MASTER C" },
+                { puesto: 19, dorsal: 102, nombre: "Fabian Pérez Galindo", equipo: "Ciclo Master Boyaca", tiempoFinal: "1:58:27,450", diferencia: "+4:14.570", categoria: "MASTER C" },
+                { puesto: 20, dorsal: 112, nombre: "Gabriel Molano Fonseca", equipo: "El Gran pollo", tiempoFinal: "1:59:04,130", diferencia: "+4:51.250", categoria: "MASTER C" },
+                { puesto: 21, dorsal: 116, nombre: "Jaime Enrique Sossa Niño", equipo: "Team Porkys Light", tiempoFinal: "2:00:36,930", diferencia: "+6:24.050", categoria: "MASTER C" },
+                { puesto: 22, dorsal: 104, nombre: "Edison Javier Cely Acero", equipo: "Club: Orgullo Betoyano", tiempoFinal: "2:05:52,670", diferencia: "+11:39.790", categoria: "MASTER C" },
+                { puesto: 23, dorsal: 94, nombre: "Yolman Efren Pérez Benitez", equipo: "SuRetro-PowerTeam", tiempoFinal: "2:13:19,790", diferencia: "+19:06.910", categoria: "MASTER C" },
+
+                // MASTER D
+                { puesto: 1, dorsal: 138, nombre: "Oscar Alarcon", equipo: "Independiente", tiempoFinal: "1:41:11,700", diferencia: "--", categoria: "MASTER D" },
+                { puesto: 2, dorsal: 142, nombre: "Hector Herrera Almonacid", equipo: "Ciclo 91 San Andres", tiempoFinal: "1:41:37,280", diferencia: "+0:25.580", categoria: "MASTER D" },
+                { puesto: 3, dorsal: 125, nombre: "Hugo Hernandez Saavedra", equipo: "Construcciones Zea", tiempoFinal: "1:41:48,370", diferencia: "+0:36.670", categoria: "MASTER D" },
+                { puesto: 4, dorsal: 124, nombre: "Libardo Niño Corredor", equipo: "SuRetro-PowerTeam", tiempoFinal: "1:41:56,640", diferencia: "+0:44.940", categoria: "MASTER D" },
+                { puesto: 5, dorsal: 126, nombre: "Wilson Hernandez Saavedra", equipo: "Construcciones Zea", tiempoFinal: "1:42:05,770", diferencia: "+0:54.070", categoria: "MASTER D" },
+                { puesto: 6, dorsal: 128, nombre: "Reinaldo de Jesus Gaviria Bermudez", equipo: "Construcciones Zea", tiempoFinal: "1:42:36,360", diferencia: "+1:24.660", categoria: "MASTER D" },
+                { puesto: 7, dorsal: 127, nombre: "Edgar Antonio Sanchez Rodríguez", equipo: "Construcciones Zea", tiempoFinal: "1:42:43,030", diferencia: "+1:31.330", categoria: "MASTER D" },
+                { puesto: 8, dorsal: 137, nombre: "Nelson Rosas Bayona", equipo: "Ciclo Master Boyaca ProIngelan", tiempoFinal: "1:42:55,130", diferencia: "+1:43.430", categoria: "MASTER D" },
+                { puesto: 9, dorsal: 130, nombre: "Salvador Chaparro Merchan", equipo: "Carbones y Servicios Chaparro", tiempoFinal: "1:43:03,830", diferencia: "+1:52.130", categoria: "MASTER D" },
+                { puesto: 10, dorsal: 129, nombre: "Jose Zea Cogua", equipo: "Construcciones Zea", tiempoFinal: "1:43:14,950", diferencia: "+2:03.250", categoria: "MASTER D" },
+                { puesto: 11, dorsal: 134, nombre: "Jose Daniel Cabrejo Sanchez", equipo: "Ciclo Master Boyaca Club", tiempoFinal: "1:43:36,610", diferencia: "+2:24.910", categoria: "MASTER D" },
+                { puesto: 12, dorsal: 139, nombre: "Alberto Rodríguez", equipo: "Independiente", tiempoFinal: "1:43:41,860", diferencia: "+2:30.160", categoria: "MASTER D" },
+                { puesto: 13, dorsal: 145, nombre: "Alvaro Sierra Peña", equipo: "GELCHI", tiempoFinal: "1:43:56,440", diferencia: "+2:44.740", categoria: "MASTER D" },
+                { puesto: 14, dorsal: 141, nombre: "Gustavo Antonio Mesa Montaña", equipo: "Arquitecto Gustavo Mesa", tiempoFinal: "1:45:15,080", diferencia: "+4:03.380", categoria: "MASTER D" },
+                { puesto: 15, dorsal: 140, nombre: "Julio Cesar Rodríguez Sanabria", equipo: "Santa Catalina", tiempoFinal: "1:45:19,870", diferencia: "+4:08.170", categoria: "MASTER D" },
+                { puesto: 16, dorsal: 144, nombre: "Jose Yesid Rodríguez", equipo: "Construcciones Zea", tiempoFinal: "1:45:57,430", diferencia: "+4:45.730", categoria: "MASTER D" },
+                { puesto: 17, dorsal: 133, nombre: "Fabio Torres Perez", equipo: "Universo Textil", tiempoFinal: "1:45:59,510", diferencia: "+4:47.810", categoria: "MASTER D" },
+                { puesto: 18, dorsal: 156, nombre: "Carlos Alberto Mayorga", equipo: "Ciclo Master Boyaca Club", tiempoFinal: "1:46:25,760", diferencia: "+5:14.060", categoria: "MASTER D" },
+                { puesto: 19, dorsal: 121, nombre: "Luis Alejandro Ruiz", equipo: "AsoMaster Yopal", tiempoFinal: "1:47:04,630", diferencia: "+5:52.930", categoria: "MASTER D" },
+                { puesto: 20, dorsal: 143, nombre: "Pablo Matias Lopez Zanabria", equipo: "PAL PLUSS-LABORATORIO DE COSMÉTICOS", tiempoFinal: "1:49:04,470", diferencia: "+7:52.770", categoria: "MASTER D" },
+
+                // MASTER E
+                { puesto: 1, dorsal: 153, nombre: "Julio Ramon Siachoque", equipo: "Construcciones Zea", tiempoFinal: "1:35:10,350", diferencia: "--", categoria: "MASTER E" },
+                { puesto: 2, dorsal: 165, nombre: "Edison dario Duarte", equipo: "San andres", tiempoFinal: "1:35:13,580", diferencia: "+0:03.230", categoria: "MASTER E" },
+                { puesto: 3, dorsal: 151, nombre: "Elisinio Gomez Duarte", equipo: "Latin Coal & Expominer", tiempoFinal: "1:36:17,140", diferencia: "+1:06.790", categoria: "MASTER E" },
+                { puesto: 4, dorsal: 152, nombre: "Manuel Hernan Granados Perez", equipo: "Hospedaje el Corral", tiempoFinal: "1:36:58,930", diferencia: "+1:48.580", categoria: "MASTER E" },
+                { puesto: 5, dorsal: 154, nombre: "Basilio Jiménez Soledad", equipo: "Ciclo Master Boyaca Club", tiempoFinal: "1:37:07,680", diferencia: "+1:57.330", categoria: "MASTER E" },
+                { puesto: 6, dorsal: 164, nombre: "Luis Alfredo Zorro Martinez", equipo: "AsoMaster Yopal", tiempoFinal: "1:37:18,030", diferencia: "+2:07.680", categoria: "MASTER E" },
+                { puesto: 7, dorsal: 160, nombre: "Manuel Alberto Pinto Socha", equipo: "Ciclo Master Boyaca - Construcciones", tiempoFinal: "1:38:21,570", diferencia: "+3:11.220", categoria: "MASTER E" },
+                { puesto: 8, dorsal: 136, nombre: "Mauro Cepeda Corredor", equipo: "Ciclo Master Boyaca Club", tiempoFinal: "1:39:13,530", diferencia: "+4:03.180", categoria: "MASTER E" },
+                { puesto: 9, dorsal: 158, nombre: "Omar Hernan Cardenas", equipo: "Cicloboy", tiempoFinal: "1:39:27,080", diferencia: "+4:16.730", categoria: "MASTER E" },
+                { puesto: 10, dorsal: 155, nombre: "Fredy Alberto Salazar Manrique", equipo: "Ciclo Master Duitama", tiempoFinal: "1:39:52,960", diferencia: "+4:42.610", categoria: "MASTER E" },
+                { puesto: 11, dorsal: 163, nombre: "Juan Guillermo Fonseca", equipo: "Enjoy Sport", tiempoFinal: "1:39:54,380", diferencia: "+4:44.030", categoria: "MASTER E" },
+                { puesto: 12, dorsal: 159, nombre: "José Mesa Chaparro", equipo: "EBSA", tiempoFinal: "1:39:55,130", diferencia: "+4:44.780", categoria: "MASTER E" },
+
+                // DAMAS MASTER
+                { puesto: 1, dorsal: 172, nombre: "Sofía Sanchez Avella", equipo: "S&G Bike Kings", tiempoFinal: "1:21:52,270", diferencia: "--", categoria: "DAMAS MASTER" },
+                { puesto: 2, dorsal: 171, nombre: "Anelly Perez Parrado", equipo: "Abba", tiempoFinal: "1:23:13,780", diferencia: "+1:21.510", categoria: "DAMAS MASTER" },
+                { puesto: 3, dorsal: 174, nombre: "Yady Fernanda Quijano Brand", equipo: "Ortoboy Sogamoso", tiempoFinal: "1:24:50,850", diferencia: "+2:58.580", categoria: "DAMAS MASTER" },
+                { puesto: 4, dorsal: 175, nombre: "Claudia Milena Ortiz", equipo: "", tiempoFinal: "1:25:30,420", diferencia: "+3:38.150", categoria: "DAMAS MASTER" }
+            ],
+            etapa1: [
+                // OPEN
+                { puesto: 1, dorsal: 8, nombre: "SANTIAGO ANDRES ROBAYO JOYA", equipo: "IMPORTACIONES AyS", vueltas: 7, tiempo: "1:35:29", velocidad: "43,98 Km/h", categoria: "OPEN" },
+                { puesto: 2, dorsal: 6, nombre: "Ferney Alexander Lopez Maldonado", equipo: "PR Sogamoso", vueltas: 7, tiempo: "+2", velocidad: "43,97 Km/h", categoria: "OPEN" },
+                { puesto: 3, dorsal: 10, nombre: "ROBERT ANDRES PLAZAS FONSECA", equipo: "IMPORTACIONES AyS", vueltas: 7, tiempo: "+19", velocidad: "43,83 Km/h", categoria: "OPEN" },
+                { puesto: 4, dorsal: 11, nombre: "Henry Rosas", equipo: "Independiente", vueltas: 7, tiempo: "M.T.", velocidad: "43,83 Km/h", categoria: "OPEN" },
+                { puesto: 5, dorsal: 1, nombre: "Julian David Garcia Chaparro", equipo: "VHG Bicicletas", vueltas: 7, tiempo: "+28", velocidad: "43,76 Km/h", categoria: "OPEN" },
+                { puesto: 6, dorsal: 3, nombre: "Ivan Arturo Ojeda Solano", equipo: "Juanca Punta de Anca", vueltas: 7, tiempo: "+30", velocidad: "43,75 Km/h", categoria: "OPEN" },
+                { puesto: 7, dorsal: 5, nombre: "Diego Fernando Cuervo Niño", equipo: "Juanca Punta de Anca", vueltas: 7, tiempo: "+4:19", velocidad: "42,07 Km/h", categoria: "OPEN" },
+                { puesto: 8, dorsal: 9, nombre: "MILLER ESTEBAN PLAZAS", equipo: "IMPORTACIONES AyS", vueltas: 7, tiempo: "M.T.", velocidad: "42,07 Km/h", categoria: "OPEN" },
+                { puesto: 9, dorsal: 7, nombre: "Juan Felipe Alfonso Perez", equipo: "Familia Alfonso", vueltas: 7, tiempo: "M.T.", velocidad: "42,07 Km/h", categoria: "OPEN" },
+                { puesto: 10, dorsal: 2, nombre: "Sebastian Arevalo Moya", equipo: "Independiente", vueltas: 7, tiempo: "+14:18", velocidad: "38,25 Km/h", categoria: "OPEN" },
+
+                // MASTER A
+                { puesto: 1, dorsal: 36, nombre: "Rubert Alexander Soraca", equipo: "Construcciones Zea", vueltas: 7, tiempo: "1:37:22", velocidad: "43,12 Km/h", categoria: "MASTER A" },
+                { puesto: 2, dorsal: 44, nombre: "Ruben Dario Gutierrez Hurtado", equipo: "Club Bike King", vueltas: 7, tiempo: "+9", velocidad: "43,06 Km/h", categoria: "MASTER A" },
+                { puesto: 3, dorsal: 35, nombre: "Javier Eduardo Gomez Pineda", equipo: "Construcciones Zea", vueltas: 7, tiempo: "M.T.", velocidad: "43,06 Km/h", categoria: "MASTER A" },
+                { puesto: 4, dorsal: 32, nombre: "Luis Fernando Beltran Díaz", equipo: "SuRetro-PowerTeam", vueltas: 7, tiempo: "M.T.", velocidad: "43,06 Km/h", categoria: "MASTER A" },
+                { puesto: 5, dorsal: 40, nombre: "Eduar Villamil Avila", equipo: "JaguarCars", vueltas: 7, tiempo: "M.T.", velocidad: "43,06 Km/h", categoria: "MASTER A" },
+                { puesto: 6, dorsal: 37, nombre: "Cesar Andres Ospina Arango", equipo: "Anna-Gifs", vueltas: 7, tiempo: "M.T.", velocidad: "43,06 Km/h", categoria: "MASTER A" },
+                { puesto: 7, dorsal: 34, nombre: "Freddy Camilo Vargas Vargas", equipo: "Construcciones Zea", vueltas: 7, tiempo: "M.T.", velocidad: "43,06 Km/h", categoria: "MASTER A" },
+                { puesto: 8, dorsal: 41, nombre: "Gustavo Gonzalez Castillo", equipo: "S&G Bike Kings", vueltas: 7, tiempo: "M.T.", velocidad: "43,06 Km/h", categoria: "MASTER A" },
+                { puesto: 9, dorsal: 33, nombre: "Wilmer Rodriguez Martinez", equipo: "Construcciones Zea", vueltas: 7, tiempo: "M.T.", velocidad: "43,06 Km/h", categoria: "MASTER A" },
+                { puesto: 10, dorsal: 42, nombre: "Javier Gustavo Castel Segura", equipo: "Team Toony", vueltas: 7, tiempo: "M.T.", velocidad: "43,06 Km/h", categoria: "MASTER A" },
+                { puesto: 11, dorsal: 48, nombre: "Ferney Morales", equipo: "Casa Virtual del Soporte", vueltas: 7, tiempo: "M.T.", velocidad: "43,06 Km/h", categoria: "MASTER A" },
+                { puesto: 12, dorsal: 43, nombre: "Jefferson Andres Solano Vasquez", equipo: "Electro Solano", vueltas: 7, tiempo: "M.T.", velocidad: "43,06 Km/h", categoria: "MASTER A" },
+                { puesto: 13, dorsal: 31, nombre: "Jefferson Eliecer Gil Palacio", equipo: "El Palacio de las Flores", vueltas: 7, tiempo: "+13", velocidad: "43,03 Km/h", categoria: "MASTER A" },
+                { puesto: 14, dorsal: 39, nombre: "Edisson Gustavo Rincon Zea", equipo: "Caminos de Chamán", vueltas: 6, tiempo: "+12:32", velocidad: "32,75 Km/h", categoria: "MASTER A" },
+                { puesto: 15, dorsal: 47, nombre: "Uriel Rosas Guterrez", equipo: "Paramo Cycling", vueltas: 6, tiempo: "+13:11", velocidad: "32,56 Km/h", categoria: "MASTER A" },
+
+                // MASTER B
+                { puesto: 1, dorsal: 69, nombre: "Diego Gil Acero", equipo: "Amigos de las Bielas", vueltas: 6, tiempo: "1:27:54", velocidad: "40,95 Km/h", categoria: "MASTER B" },
+                { puesto: 2, dorsal: 76, nombre: "Manuel Arnulfo Martínez Adame", equipo: "Asomaster Duitama- Martilujos", vueltas: 6, tiempo: "M.T.", velocidad: "40,95 Km/h", categoria: "MASTER B" },
+                { puesto: 3, dorsal: 80, nombre: "Victor Alfonso Morales", equipo: "Construcciones Zea", vueltas: 6, tiempo: "M.T.", velocidad: "40,95 Km/h", categoria: "MASTER B" },
+                { puesto: 4, dorsal: 74, nombre: "Fredy Orlando Piamonte Rodriguez", equipo: "Gelehi", vueltas: 6, tiempo: "M.T.", velocidad: "40,95 Km/h", categoria: "MASTER B" },
+                { puesto: 5, dorsal: 71, nombre: "Alvaro Yesid Crispin Nieto", equipo: "RSC Bike Shop", vueltas: 6, tiempo: "M.T.", velocidad: "40,95 Km/h", categoria: "MASTER B" },
+                { puesto: 6, dorsal: 81, nombre: "Oscar Beltran Cubillos", equipo: "Tour&Nativa", vueltas: 6, tiempo: "M.T.", velocidad: "40,95 Km/h", categoria: "MASTER B" },
+                { puesto: 7, dorsal: 72, nombre: "Rodrigo Rojas Rojas", equipo: "Autos Nel / Panadería Surticrossant", vueltas: 6, tiempo: "M.T.", velocidad: "40,95 Km/h", categoria: "MASTER B" },
+                { puesto: 8, dorsal: 64, nombre: "Jose Jaime Jerez Buitrago", equipo: "Drogueria La Super Rebajas EDQS", vueltas: 6, tiempo: "M.T.", velocidad: "40,95 Km/h", categoria: "MASTER B" },
+                { puesto: 9, dorsal: 63, nombre: "Gerardo Sarmiento Rincón", equipo: "Bike King", vueltas: 6, tiempo: "M.T.", velocidad: "40,95 Km/h", categoria: "MASTER B" },
+                { puesto: 10, dorsal: 38, nombre: "Fabián Adolfo Rincon Alarcon", equipo: "Familia Rincón", vueltas: 6, tiempo: "M.T.", velocidad: "40,95 Km/h", categoria: "MASTER B" },
+                { puesto: 11, dorsal: 70, nombre: "Carlos Alberto Blanco Tibaduiza", equipo: "Electro Solano, Joyeria Mirage", vueltas: 6, tiempo: "M.T.", velocidad: "40,95 Km/h", categoria: "MASTER B" },
+                { puesto: 12, dorsal: 82, nombre: "Jesus Alexander Solano Holguin", equipo: "La Fuente Del Buen Sabor", vueltas: 6, tiempo: "M.T.", velocidad: "40,95 Km/h", categoria: "MASTER B" },
+                { puesto: 13, dorsal: 77, nombre: "Edwin Hernan Solano Holguin", equipo: "Electro Solano", vueltas: 6, tiempo: "M.T.", velocidad: "40,95 Km/h", categoria: "MASTER B" },
+                { puesto: 14, dorsal: 66, nombre: "Jairo Ernesto Cordoba Correa", equipo: "Lacteos Manuelita MG", vueltas: 6, tiempo: "M.T.", velocidad: "40,95 Km/h", categoria: "MASTER B" },
+                { puesto: 15, dorsal: 73, nombre: "Martin Maldonado Nieto", equipo: "Gelehi", vueltas: 6, tiempo: "M.T.", velocidad: "40,95 Km/h", categoria: "MASTER B" },
+                { puesto: 16, dorsal: 78, nombre: "Geovany Parra Amaya", equipo: "Panaderia Pan y Café Sogamoso", vueltas: 6, tiempo: "M.T.", velocidad: "40,95 Km/h", categoria: "MASTER B" },
+                { puesto: 17, dorsal: 79, nombre: "Jhon Edinson Castellanos Bolivar", equipo: "Santa Catalina", vueltas: 6, tiempo: "M.T.", velocidad: "40,95 Km/h", categoria: "MASTER B" },
+                { puesto: 18, dorsal: 65, nombre: "Julian Danilo Amado", equipo: "S&G Bike Kings", vueltas: 6, tiempo: "M.T.", velocidad: "40,95 Km/h", categoria: "MASTER B" },
+                { puesto: 19, dorsal: 61, nombre: "Henry Alonso Rosas Camargo", equipo: "Cicloboy", vueltas: 6, tiempo: "M.T.", velocidad: "40,95 Km/h", categoria: "MASTER B" },
+                { puesto: 20, dorsal: 83, nombre: "Juan Velazco", equipo: "", vueltas: 6, tiempo: "+7", velocidad: "40,89 Km/h", categoria: "MASTER B" },
+                { puesto: 21, dorsal: 62, nombre: "John Alexander Peña Amortegui", equipo: "Team Torabikes", vueltas: 6, tiempo: "+9", velocidad: "40,88 Km/h", categoria: "MASTER B" },
+                { puesto: 22, dorsal: 75, nombre: "Libardo Mancipe Garay", equipo: "Arepas Sumerced", vueltas: 6, tiempo: "+10", velocidad: "40,87 Km/h", categoria: "MASTER B" },
+                { puesto: 23, dorsal: 68, nombre: "Wilson Martinez Lopez", equipo: "Surticroissant Panadería", vueltas: 6, tiempo: "+10:48", velocidad: "36,47 Km/h", categoria: "MASTER B" },
+
+                // MASTER C
+                { puesto: 1, dorsal: 93, nombre: "Victor Hugo García Serrano", equipo: "VHG Bicicletas", vueltas: 6, tiempo: "1:27:51", velocidad: "40,97 Km/h", categoria: "MASTER C" },
+                { puesto: 2, dorsal: 111, nombre: "Gustavo Gonzalez Cuervo", equipo: "Electricos Gonzalez", vueltas: 6, tiempo: "+2", velocidad: "40,96 Km/h", categoria: "MASTER C" },
+                { puesto: 3, dorsal: 107, nombre: "Jairo Camargo Peña", equipo: "Gelehi", vueltas: 6, tiempo: "+3", velocidad: "40,95 Km/h", categoria: "MASTER C" },
+                { puesto: 4, dorsal: 100, nombre: "Marcos Peña", equipo: "100% Amigos de las Bielas", vueltas: 6, tiempo: "+10", velocidad: "40,89 Km/h", categoria: "MASTER C" },
+                { puesto: 5, dorsal: 108, nombre: "Eliecer Enrique Quiñonez Cañon", equipo: "Gelehi", vueltas: 6, tiempo: "+20", velocidad: "40,81 Km/h", categoria: "MASTER C" },
+                { puesto: 6, dorsal: 113, nombre: "Alvaro Diego Muñoz Toro", equipo: "Antioquia", vueltas: 6, tiempo: "+22", velocidad: "40,80 Km/h", categoria: "MASTER C" },
+                { puesto: 7, dorsal: 110, nombre: "Flober Peña Peña", equipo: "Team Guerreros Paipa", vueltas: 6, tiempo: "+23", velocidad: "40,80 Km/h", categoria: "MASTER C" },
+                { puesto: 8, dorsal: 114, nombre: "Jhon Willian Barrera Perez", equipo: "Construcciones Zea", vueltas: 6, tiempo: "+24", velocidad: "40,78 Km/h", categoria: "MASTER C" },
+                { puesto: 9, dorsal: 106, nombre: "Fabio Hernando Arenas Alvarez", equipo: "Gelehi", vueltas: 6, tiempo: "M.T.", velocidad: "40,78 Km/h", categoria: "MASTER C" },
+                { puesto: 10, dorsal: 105, nombre: "Leonardo Quijano Brand", equipo: "U.P.T.C Sogamoso", vueltas: 6, tiempo: "M.T.", velocidad: "40,78 Km/h", categoria: "MASTER C" },
+                { puesto: 11, dorsal: 98, nombre: "Diego Hernan Pulido", equipo: "TargalBike", vueltas: 6, tiempo: "M.T.", velocidad: "40,78 Km/h", categoria: "MASTER C" },
+                { puesto: 12, dorsal: 97, nombre: "Carlos Gualque", equipo: "Construcciones y Remodelaciones", vueltas: 6, tiempo: "M.T.", velocidad: "40,78 Km/h", categoria: "MASTER C" },
+                { puesto: 13, dorsal: 101, nombre: "Auli Sanchez", equipo: "Electro Solano. Cicloboy", vueltas: 6, tiempo: "M.T.", velocidad: "40,78 Km/h", categoria: "MASTER C" },
+                { puesto: 14, dorsal: 115, nombre: "Edwin Burgos", equipo: "AROMA PU", vueltas: 6, tiempo: "M.T.", velocidad: "40,78 Km/h", categoria: "MASTER C" },
+                { puesto: 15, dorsal: 96, nombre: "Henry Quintana Torres", equipo: "Gym Legend 360", vueltas: 6, tiempo: "M.T.", velocidad: "40,78 Km/h", categoria: "MASTER C" },
+                { puesto: 16, dorsal: 99, nombre: "Cesar Alfonso Calixto Corredor", equipo: "Talleres Calixto", vueltas: 6, tiempo: "+28", velocidad: "40,76 Km/h", categoria: "MASTER C" },
+                { puesto: 17, dorsal: 102, nombre: "Fabian Perez Galindo", equipo: "Ciclo Master Boyaca", vueltas: 6, tiempo: "M.T.", velocidad: "40,76 Km/h", categoria: "MASTER C" },
+                { puesto: 18, dorsal: 103, nombre: "Henry Rico Mesa", equipo: "Gym Legend 360", vueltas: 6, tiempo: "M.T.", velocidad: "40,76 Km/h", categoria: "MASTER C" },
+                { puesto: 19, dorsal: 92, nombre: "Andrés Quiroga González", equipo: "VIGEVANO", vueltas: 6, tiempo: "+30", velocidad: "40,74 Km/h", categoria: "MASTER C" },
+                { puesto: 20, dorsal: 116, nombre: "Jaime Enrique Sossa Niño", equipo: "Team Porkys Light", vueltas: 6, tiempo: "M.T.", velocidad: "40,74 Km/h", categoria: "MASTER C" },
+                { puesto: 21, dorsal: 112, nombre: "Gabriel Molano Fonseca", equipo: "El Gran pollo", vueltas: 6, tiempo: "+3:30", velocidad: "39,40 Km/h", categoria: "MASTER C" },
+                { puesto: 22, dorsal: 104, nombre: "Edison Javier Cely Acero", equipo: "Club: Orgullo Betoyano - Patrocinador:", vueltas: 6, tiempo: "+7:55", velocidad: "37,58 Km/h", categoria: "MASTER C" },
+                { puesto: 23, dorsal: 109, nombre: "Armando Perez Perez", equipo: "Muebles Zeraly Movilia", vueltas: 6, tiempo: "+9:14", velocidad: "37,08 Km/h", categoria: "MASTER C" },
+                { puesto: 24, dorsal: 91, nombre: "Edgar Quintero Salamanca", equipo: "Drogueria la SuperrebajaE.D.Q S", vueltas: 6, tiempo: "+11:52", velocidad: "36,10 Km/h", categoria: "MASTER C" },
+                { puesto: 25, dorsal: 94, nombre: "Yolman Efren Perez Benitez", equipo: "SuRetro-PowerTeam", vueltas: 6, tiempo: "+17:52", velocidad: "34,05 Km/h", categoria: "MASTER C" },
+
+                // MASTER D
+                { puesto: 1, dorsal: 138, nombre: "Oscar Alarcon", equipo: "Independiente", vueltas: 5, tiempo: "1:14:33", velocidad: "40,23 Km/h", categoria: "MASTER D" },
+                { puesto: 2, dorsal: 125, nombre: "Hugo Hernandez Saavedra", equipo: "Construcciones Zea", vueltas: 5, tiempo: "M.T.", velocidad: "40,23 Km/h", categoria: "MASTER D" },
+                { puesto: 3, dorsal: 128, nombre: "Reinaldo de Jesus Gaviria Bermudez", equipo: "Construcciones Zea", vueltas: 5, tiempo: "+11", velocidad: "40,13 Km/h", categoria: "MASTER D" },
+                { puesto: 4, dorsal: 126, nombre: "Wilson Hernandez Saavedra", equipo: "Construcciones Zea", vueltas: 5, tiempo: "M.T.", velocidad: "40,13 Km/h", categoria: "MASTER D" },
+                { puesto: 5, dorsal: 130, nombre: "Salvador Chaparro Merchan", equipo: "Carbones y Servicios Chaparro", vueltas: 5, tiempo: "M.T.", velocidad: "40,13 Km/h", categoria: "MASTER D" },
+                { puesto: 6, dorsal: 137, nombre: "Nelson Rosas Bayona", equipo: "Ciclo Master Boyaca ProIngelan", vueltas: 5, tiempo: "M.T.", velocidad: "40,13 Km/h", categoria: "MASTER D" },
+                { puesto: 7, dorsal: 134, nombre: "Jose Daniel Cabrejo Sanchez", equipo: "Ciclo Master Boyaca Club", vueltas: 5, tiempo: "M.T.", velocidad: "40,13 Km/h", categoria: "MASTER D" },
+                { puesto: 8, dorsal: 144, nombre: "Jose Yesid Rodriguez", equipo: "Construcciones Zea", vueltas: 5, tiempo: "M.T.", velocidad: "40,13 Km/h", categoria: "MASTER D" },
+                { puesto: 9, dorsal: 145, nombre: "Alvaro Sierra Peña", equipo: "GELCHI", vueltas: 5, tiempo: "M.T.", velocidad: "40,13 Km/h", categoria: "MASTER D" },
+                { puesto: 10, dorsal: 140, nombre: "Julio Cesar Rodríguez Sanabria", equipo: "Santa Catalina", vueltas: 5, tiempo: "M.T.", velocidad: "40,13 Km/h", categoria: "MASTER D" },
+                { puesto: 11, dorsal: 124, nombre: "Libardo Niño Corredor", equipo: "SuRetro-PowerTeam", vueltas: 5, tiempo: "M.T.", velocidad: "40,13 Km/h", categoria: "MASTER D" },
+                { puesto: 12, dorsal: 142, nombre: "Hector Herrera Almonacid", equipo: "Ciclo 91 San Andres", vueltas: 5, tiempo: "M.T.", velocidad: "40,13 Km/h", categoria: "MASTER D" },
+                { puesto: 13, dorsal: 141, nombre: "Gustavo Antonio Mesa Montaña", equipo: "Arquitecto Gustavo Mesa", vueltas: 5, tiempo: "+15", velocidad: "40,10 Km/h", categoria: "MASTER D" },
+                { puesto: 14, dorsal: 129, nombre: "Jose Zea Cogua", equipo: "Construcciones Zea", vueltas: 5, tiempo: "+16", velocidad: "40,09 Km/h", categoria: "MASTER D" },
+                { puesto: 15, dorsal: 139, nombre: "Alberto Rodríguez", equipo: "Independiente", vueltas: 5, tiempo: "M.T.", velocidad: "40,09 Km/h", categoria: "MASTER D" },
+                { puesto: 16, dorsal: 127, nombre: "Edgar Antonio Sanchez Rodríguez", equipo: "Construcciones Zea", vueltas: 5, tiempo: "+31", velocidad: "39,95 Km/h", categoria: "MASTER D" },
+                { puesto: 17, dorsal: 133, nombre: "Fabio Torres Perez", equipo: "Universo Textil", vueltas: 5, tiempo: "+1:12", velocidad: "39,59 Km/h", categoria: "MASTER D" },
+                { puesto: 18, dorsal: 156, nombre: "Carlos Alberto Mayorga", equipo: "Ciclo Master Boyaca Club", vueltas: 5, tiempo: "+1:53", velocidad: "39,24 Km/h", categoria: "MASTER D" },
+                { puesto: 19, dorsal: 143, nombre: "Pablo Matias Lopez Zanabria", equipo: "PAL PLUSS-LABORATORIO DE", vueltas: 5, tiempo: "+1:59", velocidad: "39,19 Km/h", categoria: "MASTER D" },
+                { puesto: 20, dorsal: 132, nombre: "Daniel Barrera Perez", equipo: "Familia Chaparro Barrera", vueltas: 5, tiempo: "M.T.", velocidad: "39,19 Km/h", categoria: "MASTER D" },
+                { puesto: 21, dorsal: 121, nombre: "Luis Alejandro Ruiz", equipo: "AsoMaster Yopal", vueltas: 5, tiempo: "+2:37", velocidad: "38,87 Km/h", categoria: "MASTER D" },
+                { puesto: 22, dorsal: 135, nombre: "Marco Alirio Muñoz", equipo: "Ciclo Master Boyaca Club", vueltas: 4, tiempo: "+19:38", velocidad: "25,47 Km/h", categoria: "MASTER D" },
+
+                // MASTER E
+                { puesto: 1, dorsal: 153, nombre: "Julio Ramon Siachoque", equipo: "Construcciones Zea", vueltas: 4, tiempo: "1:06:28", velocidad: "36,10 Km/h", categoria: "MASTER E" },
+                { puesto: 2, dorsal: 165, nombre: "Edison dario Duarte", equipo: "San andres", vueltas: 4, tiempo: "M.T.", velocidad: "36,10 Km/h", categoria: "MASTER E" },
+                { puesto: 3, dorsal: 151, nombre: "Elisinio Gomez Duarte", equipo: "Latin Coal & Exponiner", vueltas: 4, tiempo: "M.T.", velocidad: "36,10 Km/h", categoria: "MASTER E" },
+                { puesto: 4, dorsal: 136, nombre: "Mauro Cepeda Corredor", equipo: "Ciclo Master Boyaca Club", vueltas: 4, tiempo: "M.T.", velocidad: "36,10 Km/h", categoria: "MASTER E" },
+                { puesto: 5, dorsal: 152, nombre: "Manuel Hernan Granados Perez", equipo: "Hospedaje el Corral Encuentro con la", vueltas: 4, tiempo: "M.T.", velocidad: "36,10 Km/h", categoria: "MASTER E" },
+                { puesto: 6, dorsal: 155, nombre: "Fredy Alberto Salazar Manrique", equipo: "Ciclo Master Duitama", vueltas: 4, tiempo: "M.T.", velocidad: "36,10 Km/h", categoria: "MASTER E" },
+                { puesto: 7, dorsal: 158, nombre: "Omar Hernan Cardenas", equipo: "Cicloboy", vueltas: 4, tiempo: "M.T.", velocidad: "36,10 Km/h", categoria: "MASTER E" },
+                { puesto: 8, dorsal: 154, nombre: "Basilio Jiménez Soledad", equipo: "Ciclo Master Boyaca Club", vueltas: 4, tiempo: "M.T.", velocidad: "36,10 Km/h", categoria: "MASTER E" },
+                { puesto: 9, dorsal: 160, nombre: "Manuel Alberto Pinto Socha", equipo: "Ciclo Master Boyaca - Construcciones", vueltas: 4, tiempo: "+3", velocidad: "36,07 Km/h", categoria: "MASTER E" },
+                { puesto: 10, dorsal: 164, nombre: "Luis Alfredo Zorro Martinez", equipo: "AsoMaster Yopal", vueltas: 4, tiempo: "M.T.", velocidad: "36,07 Km/h", categoria: "MASTER E" },
+                { puesto: 11, dorsal: 159, nombre: "José Mesa Chaparro", equipo: "EBSA", vueltas: 4, tiempo: "+6", velocidad: "36,05 Km/h", categoria: "MASTER E" },
+                { puesto: 12, dorsal: 163, nombre: "Juan Guillermo Fonseca", equipo: "Enjoy Sport", vueltas: 4, tiempo: "M.T.", velocidad: "36,05 Km/h", categoria: "MASTER E" },
+
+                // DAMAS MASTER
+                { puesto: 1, dorsal: 172, nombre: "Sofia Sanchez Avella", equipo: "S&G Bike Kings", vueltas: 3, tiempo: "0:52:27", velocidad: "34,31 Km/h", categoria: "DAMAS MASTER" },
+                { puesto: 2, dorsal: 171, nombre: "Anelly Perez Parrado", equipo: "Abba", vueltas: 3, tiempo: "M.T.", velocidad: "34,31 Km/h", categoria: "DAMAS MASTER" },
+                { puesto: 3, dorsal: 175, nombre: "Claudia Milena Ortiz", equipo: "", vueltas: 3, tiempo: "+1:04", velocidad: "33,63 Km/h", categoria: "DAMAS MASTER" },
+                { puesto: 4, dorsal: 174, nombre: "Yady Fernanda Quijano Brand", equipo: "Ortoboy Sogamoso", vueltas: 3, tiempo: "M.T.", velocidad: "33,63 Km/h", categoria: "DAMAS MASTER" },
+                { puesto: 5, dorsal: 173, nombre: "Liliana Gil", equipo: "Muebles Zeraly Movilia", vueltas: 3, tiempo: "+2:50", velocity: "32,55 Km/h", categoria: "DAMAS MASTER" }
+            ],
+            etapa2: [
+                // OPEN
+                { puesto: 1, dorsal: 10, nombre: "ROBERT ANDRES PLAZAS FONSECA", equipo: "IMPORTACIONES AyS", tiempo: "0:23:17,030", diferencia: "--", velocidad: "46,38 Km/h", categoria: "OPEN" },
+                { puesto: 2, dorsal: 6, nombre: "Ferney Alexander Lopez Maldonado", equipo: "PR Sogamoso", tiempo: "0:24:37,140", diferencia: "+1:20.110", velocidad: "43,86 Km/h", categoria: "OPEN" },
+                { puesto: 3, dorsal: 11, nombre: "Henry Rosas", equipo: "Independiente", tiempo: "0:24:38,750", diferencia: "+1:21.720", velocidad: "43,82 Km/h", categoria: "OPEN" },
+                { puesto: 4, dorsal: 3, nombre: "Ivan Arturo Ojeda Solano", equipo: "Juanca Punta de Anca", tiempo: "0:24:51,170", diferencia: "+1:34.140", velocidad: "43,45 Km/h", categoria: "OPEN" },
+                { puesto: 5, dorsal: 5, nombre: "Diego Fernando Cuervo Niño", equipo: "Juanca Punta de Anca", tiempo: "0:25:22,950", diferencia: "+2:05.920", velocidad: "42,54 Km/h", categoria: "OPEN" },
+                { puesto: 6, dorsal: 1, nombre: "Julian David Garcia Chaparro", equipo: "VHG Bicicletas", tiempo: "0:25:40,680", diferencia: "+2:23.650", velocidad: "42,05 Km/h", categoria: "OPEN" },
+                { puesto: 7, dorsal: 8, nombre: "SANTIAGO ANDRES ROBAYO JOYA", equipo: "IMPORTACIONES AyS", tiempo: "0:25:45,860", diferencia: "+2:28.830", velocidad: "41,91 Km/h", categoria: "OPEN" },
+                { puesto: 8, dorsal: 9, nombre: "MILLER ESTEBAN PLAZAS", equipo: "IMPORTACIONES AyS", tiempo: "0:26:30,800", diferencia: "+3:13.770", velocidad: "40,73 Km/h", categoria: "OPEN" },
+                { puesto: 9, dorsal: 2, nombre: "Sebastian Arevalo Moya", equipo: "Independiente", tiempo: "0:27:00,050", diferencia: "+3:43.020", velocidad: "39,99 Km/h", categoria: "OPEN" },
+                { puesto: 10, dorsal: 7, nombre: "Juan Felipe Alfonso Perez", equipo: "Familia Alfonso", tiempo: "0:27:19,600", diferencia: "+4:02.570", velocidad: "39,52 Km/h", categoria: "OPEN" },
+
+                // MASTER A
+                { puesto: 1, dorsal: 35, nombre: "Javier Eduardo Gomez Pineda", equipo: "Construcciones Zea", tiempo: "0:23:35,670", diferencia: "--", velocidad: "45,77 Km/h", categoria: "MASTER A" },
+                { puesto: 2, dorsal: 41, nombre: "Gustavo Gonzalez Castillo", equipo: "S&G Bike Kings", tiempo: "0:24:56,800", diferencia: "+1:21.130", velocidad: "43,29 Km/h", categoria: "MASTER A" },
+                { puesto: 3, dorsal: 42, nombre: "Javier Gustavo Castel Segura", equipo: "Team Toony", tiempo: "0:25:04,600", diferencia: "+1:28.930", velocidad: "43,06 Km/h", categoria: "MASTER A" },
+                { puesto: 4, dorsal: 47, nombre: "Uriel Rosas Guterrrez", equipo: "Paramo Cycling", tiempo: "0:25:30,750", diferencia: "+1:55.080", velocidad: "42,33 Km/h", categoria: "MASTER A" },
+                { puesto: 5, dorsal: 48, nombre: "Ferney Morales", equipo: "Casa Virtual del Soporte", tiempo: "0:25:35,960", diferencia: "+2:00.290", velocidad: "42,18 Km/h", categoria: "MASTER A" },
+                { puesto: 6, dorsal: 33, nombre: "Wilmer Rodriguez Martinez", equipo: "Construcciones Zea", tiempo: "0:25:36,810", diferencia: "+2:01.140", velocidad: "42,16 Km/h", categoria: "MASTER A" },
+                { puesto: 7, dorsal: 34, nombre: "Freddy Camilo Vargas Vargas", equipo: "Construcciones Zea", tiempo: "0:25:52,560", diferencia: "+2:16.890", velocidad: "41,73 Km/h", categoria: "MASTER A" },
+                { puesto: 8, dorsal: 44, nombre: "Ruben Darío Guterrrez Hurtado", equipo: "Club Bike King", tiempo: "0:25:53,330", diferencia: "+2:17.660", velocidad: "41,71 Km/h", categoria: "MASTER A" },
+                { puesto: 9, dorsal: 37, nombre: "Cesar Andres Ospina Arango", equipo: "Anma-Gifs", tiempo: "0:26:26,800", diferencia: "+2:51.130", velocidad: "40,83 Km/h", categoria: "MASTER A" },
+                { puesto: 10, dorsal: 40, nombre: "Eduar Villamil Avila", equipo: "JaguarCars", tiempo: "0:26:29,170", diferencia: "+2:53.500", velocidad: "40,77 Km/h", categoria: "MASTER A" },
+                { puesto: 11, dorsal: 32, nombre: "Luis Fernando Beltran Diaz", equipo: "SuRetro-PowerTeam", tiempo: "0:26:31,170", diferencia: "+2:55.500", velocidad: "40,72 Km/h", categoria: "MASTER A" },
+                { puesto: 12, dorsal: 43, nombre: "Jefferson Andres Solano Vasquez", equipo: "Electro Solano", tiempo: "0:28:20,490", diferencia: "+4:44.820", velocidad: "38,10 Km/h", categoria: "MASTER A" },
+                { puesto: 13, dorsal: 36, nombre: "Robert Alexander Soraca", equipo: "Construcciones Zea", tiempo: "0:28:52,150", diferencia: "+5:16.480", velocidad: "37,41 Km/h", categoria: "MASTER A" },
+                { puesto: 14, dorsal: 31, nombre: "Jefferson Eliecer Gil Palacio", equipo: "El Palacio de las Flores", tiempo: "0:29:12,270", diferencia: "+5:36.600", velocidad: "36,98 Km/h", categoria: "MASTER A" },
+                { puesto: 15, dorsal: 39, nombre: "Edisson Gustavo Rincon Zea", equipo: "Caminos de Chamán", tiempo: "0:29:48,410", diferencia: "+6:12.740", velocidad: "36,23 Km/h", categoria: "MASTER A" },
+
+                // MASTER B
+                { puesto: 1, dorsal: 65, nombre: "Julian Danilo Amado", equipo: "S&G Bike Kings", tiempo: "0:24:36,860", diferencia: "--", velocidad: "43,87 Km/h", categoria: "MASTER B" },
+                { puesto: 2, dorsal: 74, nombre: "Fredy Orlando Piamonte Rodríguez", equipo: "Gelehi", tiempo: "0:25:25,190", diferencia: "+0:48.330", velocidad: "42,48 Km/h", categoria: "MASTER B" },
+                { puesto: 3, dorsal: 63, nombre: "Gerardo Sarmiento Rincón", equipo: "Bike King", tiempo: "0:25:43,670", diferencia: "+1:06.810", velocidad: "41,97 Km/h", categoria: "MASTER B" },
+                { puesto: 4, dorsal: 71, nombre: "Alvaro Yesid Crispin Nieto", equipo: "RSC Bike Shop", tiempo: "0:26:05,810", diferencia: "+1:28.950", velocidad: "41,38 Km/h", categoria: "MASTER B" },
+                { puesto: 5, dorsal: 81, nombre: "Oscar Beltran Cubillos", equipo: "Tour&Nativa", tiempo: "0:26:13,400", diferencia: "+1:36.540", velocidad: "41,18 Km/h", categoria: "MASTER B" },
+                { puesto: 6, dorsal: 76, nombre: "Manuel Arnulfo Martínez Adame", equipo: "Asomaster Duitama- Martilujos", tiempo: "0:27:03,730", diferencia: "+2:26.870", velocidad: "39,90 Km/h", categoria: "MASTER B" },
+                { puesto: 7, dorsal: 70, nombre: "Carlos Alberto Blanco Tibaduiza", equipo: "Electro Solano, Joyería Mirage", tiempo: "0:27:10,350", diferencia: "+2:33.490", velocidad: "39,74 Km/h", categoria: "MASTER B" },
+                { puesto: 8, dorsal: 72, nombre: "Rodrigo Rojas Rojas", equipo: "Autos Nel / Panadería Surticroissant", tiempo: "0:27:10,770", diferencia: "+2:33.910", velocidad: "39,73 Km/h", categoria: "MASTER B" },
+                { puesto: 9, dorsal: 38, nombre: "Fabián Adolfo Rincon Alarcon", equipo: "Familia Rincón", tiempo: "0:27:15,390", diferencia: "+2:38.530", velocidad: "39,62 Km/h", categoria: "MASTER B" },
+                { puesto: 10, dorsal: 73, nombre: "Martin Maldonado Nieto", equipo: "Gelehi", tiempo: "0:27:29,390", diferencia: "+2:52.530", velocidad: "39,28 Km/h", categoria: "MASTER B" },
+                { puesto: 11, dorsal: 66, nombre: "Jairo Ernesto Cordoba Correa", equipo: "Lacteos Manuelita MG", tiempo: "0:27:32,910", diferencia: "+2:56.050", velocidad: "39,20 Km/h", categoria: "MASTER B" },
+                { puesto: 12, dorsal: 75, nombre: "Libardo Mancipe Garay", equipo: "Arepas Sumerced", tiempo: "0:27:35,250", diferencia: "+2:58.390", velocidad: "39,14 Km/h", categoria: "MASTER B" },
+                { puesto: 13, dorsal: 64, nombre: "Jose Jaime Jerez Buitrago", equipo: "Droguería La Super Rebajas EDQS", tiempo: "0:27:38,830", diferencia: "+3:01.970", velocidad: "39,06 Km/h", categoria: "MASTER B" },
+                { puesto: 14, dorsal: 62, nombre: "John Alexander Peña Amortegui", equipo: "Team Torabikes", tiempo: "0:27:41,950", diferencia: "+3:05.090", velocidad: "38,99 Km/h", categoria: "MASTER B" },
+                { puesto: 15, dorsal: 82, nombre: "Jesus Alexander Solano Holguín", equipo: "La Fuente Del Buen Sabor", tiempo: "0:27:48,290", diferencia: "+3:11.430", velocidad: "38,84 Km/h", categoria: "MASTER B" },
+                { puesto: 16, dorsal: 77, nombre: "Edwin Hernan Solano Holguín", equipo: "Electro Solano", tiempo: "0:27:54,480", diferencia: "+3:17.620", velocidad: "38,69 Km/h", categoria: "MASTER B" },
+                { puesto: 17, dorsal: 80, nombre: "Victor Alfonso Morales", equipo: "Construcciones Zea", tiempo: "0:27:56,550", diferencia: "+3:19.690", velocidad: "38,65 Km/h", categoria: "MASTER B" },
+                { puesto: 18, dorsal: 69, nombre: "Diego Gil Acero", equipo: "Amigos de las Bielas", tiempo: "0:28:06,120", diferencia: "+3:29.260", velocidad: "38,43 Km/h", categoria: "MASTER B" },
+                { puesto: 19, dorsal: 61, nombre: "Henry Alonso Rosas Camargo", equipo: "Cicloboy", tiempo: "0:28:23,270", diferencia: "+3:46.410", velocidad: "38,04 Km/h", categoria: "MASTER B" },
+                { puesto: 20, dorsal: 79, nombre: "Jhon Edinson Castellanos Bolivar", equipo: "Santa Catalina", tiempo: "0:29:04,790", diferencia: "+4:27.930", velocidad: "37,13 Km/h", categoria: "MASTER B" },
+                { puesto: 21, dorsal: 78, nombre: "Geovany Parra Amaya", equipo: "Panadería Pan y Café Sogamoso", tiempo: "0:29:21,080", diferencia: "+4:44.220", velocidad: "36,79 Km/h", categoria: "MASTER B" },
+                { puesto: 22, dorsal: 83, nombre: "Juan Velazco", equipo: "Surticroissant Panadería", tiempo: "0:30:12,490", diferencia: "+5:35.630", velocidad: "35,75 Km/h", categoria: "MASTER B" },
+                { puesto: 23, dorsal: 68, nombre: "Wilson Martinez Lopez", equipo: "Surticroissant Panadería", tiempo: "0:32:07,570", diferencia: "+7:30.710", velocidad: "33,61 Km/h", categoria: "MASTER B" },
+
+                // MASTER C
+                { puesto: 1, dorsal: 110, nombre: "Flober Peña Peña", equipo: "Team Guerreros Paipa", tiempo: "0:25:58,880", diferencia: "--", velocidad: "", categoria: "MASTER C" },
+                { puesto: 2, dorsal: 93, nombre: "Victor Hugo García Serrano", equipo: "VHG Bicicletas", tiempo: "0:26:27,500", diferencia: "+0:28.620", velocidad: "40,81 Km/h", categoria: "MASTER C" },
+                { puesto: 3, dorsal: 108, nombre: "Eliecer Enrique Quiñonez Cañon", equipo: "Gelchi", tiempo: "0:26:35,370", diferencia: "+0:36.490", velocidad: "40,61 Km/h", categoria: "MASTER C" },
+                { puesto: 4, dorsal: 114, nombre: "Juan William Barrera Perez", equipo: "Construcciones Zea", tiempo: "0:26:36,070", diferencia: "+0:37.190", velocidad: "40,59 Km/h", categoria: "MASTER C" },
+                { puesto: 5, dorsal: 100, nombre: "Marcos Peña", equipo: "100% Amigos de las Bielas", tiempo: "0:26:46,810", diferencia: "+0:47.930", velocidad: "40,32 Km/h", categoria: "MASTER C" },
+                { puesto: 6, dorsal: 97, nombre: "Carlos Guauque", equipo: "Construcciones y Remodelaciones", tiempo: "0:26:56,600", diferencia: "+0:57.720", velocidad: "40,08 Km/h", categoria: "MASTER C" },
+                { puesto: 7, dorsal: 101, nombre: "Juli Sanchez", equipo: "Electro Solano. Cicloboy", tiempo: "0:27:19,030", diferencia: "+1:20.150", velocidad: "39,53 Km/h", categoria: "MASTER C" },
+                { puesto: 8, dorsal: 113, nombre: "Alvaro Diego Muñoz Toro", equipo: "El Gran pollo", tiempo: "0:27:37,880", diferencia: "+1:39.000", velocidad: "39,08 Km/h", categoria: "MASTER C" },
+                { puesto: 9, dorsal: 112, nombre: "Gabriel Molano Fonseca", equipo: "Gelchi", tiempo: "0:27:43,130", diferencia: "+1:44.250", velocidad: "38,96 Km/h", categoria: "MASTER C" },
+                { puesto: 10, dorsal: 106, nombre: "Fabio Hernando Arenas Alvarez", equipo: "Gym Legend 360", tiempo: "0:27:45,750", diferencia: "+1:46.870", velocidad: "38,90 Km/h", categoria: "MASTER C" },
+                { puesto: 11, dorsal: 96, nombre: "Henry Quintana Torres", equipo: "Gelchi", tiempo: "0:28:13,120", diferencia: "+2:14.240", velocidad: "38,27 Km/h", categoria: "MASTER C" },
+                { puesto: 12, dorsal: 107, nombre: "Jairo Camargo Peña", equipo: "Gym Legend 360", tiempo: "0:28:16,300", diferencia: "+2:17.420", velocidad: "38,20 Km/h", categoria: "MASTER C" },
+                { puesto: 13, dorsal: 103, nombre: "Henry Rico Mesa", equipo: "Talleres Calixto", tiempo: "0:28:46,910", diferencia: "+2:48.030", velocidad: "37,52 Km/h", categoria: "MASTER C" },
+                { puesto: 14, dorsal: 99, nombre: "Cesar Alfonso Calixto Corredor", equipo: "AROMA PU", tiempo: "0:29:14,030", diferencia: "+3:15.150", velocidad: "36,94 Km/h", categoria: "MASTER C" },
+                { puesto: 15, dorsal: 115, nombre: "Edwin Burgos", equipo: "U.P.T.C Sogamoso", tiempo: "0:29:22,900", diferencia: "+3:24.020", velocidad: "36,75 Km/h", categoria: "MASTER C" },
+                { puesto: 16, dorsal: 105, nombre: "Leonardo Quijano Brand", equipo: "VIGEVANO", tiempo: "0:29:26,390", diferencia: "+3:27.510", velocidad: "36,68 Km/h", categoria: "MASTER C" },
+                { puesto: 17, dorsal: 92, nombre: "Andrés Quiroga González", equipo: "TargaBike", tiempo: "0:29:35,540", diferencia: "+3:36.660", velocidad: "36,49 Km/h", categoria: "MASTER C" },
+                { puesto: 18, dorsal: 98, nombre: "Diego Hernan Pulido", equipo: "Electrices Gonzalez", tiempo: "0:29:42,260", diferencia: "+3:43.380", velocidad: "36,35 Km/h", categoria: "MASTER C" },
+                { puesto: 19, dorsal: 111, nombre: "Gustavo Gonzalez Cuervo", equipo: "Club: Orgullo Betoyano - Patrocinador: Ciclo Master Boyaca", tiempo: "0:29:50,290", diferencia: "+3:51.410", velocidad: "36,19 Km/h", categoria: "MASTER C" },
+                { puesto: 20, dorsal: 104, nombre: "Edison Javier Cely Acero", equipo: "Team Porkys Light", tiempo: "0:30:06,670", diferencia: "+4:07.790", velocidad: "35,86 Km/h", categoria: "MASTER C" },
+                { puesto: 21, dorsal: 102, nombre: "Fabian Perez Galindo", equipo: "SuRetro-PowerTeam", tiempo: "0:30:08,450", diferencia: "+4:09.570", velocidad: "35,83 Km/h", categoria: "MASTER C" },
+                { puesto: 22, dorsal: 116, nombre: "Jaime Enrique Sossa Niño", equipo: "Droguería la SuperrebajaE.D.Q S", tiempo: "0:32:15,930", diferencia: "+6:17.050", velocidad: "33,47 Km/h", categoria: "MASTER C" },
+                { puesto: 23, dorsal: 94, nombre: "Yolman Efren Perez Benitez", equipo: "Muebles Zerahy Movilla", tiempo: "0:33:36,790", diferencia: "+7:37.910", velocidad: "32,13 Km/h", categoria: "MASTER C" },
+
+                // MASTER D
+                { puesto: 1, dorsal: 138, nombre: "Oscar Alarcon", equipo: "Independiente", tiempo: "0:26:38,700", diferencia: "--", velocidad: "", categoria: "MASTER D" },
+                { puesto: 2, dorsal: 142, nombre: "Hector Herrera Almonacid", equipo: "Ciclo 91 San Andres", tiempo: "0:26:53,280", diferencia: "+0:14.580", velocidad: "40,16 Km/h", categoria: "MASTER D" },
+                { puesto: 3, dorsal: 124, nombre: "Libardo Niño Corredor", equipo: "SuRetro-PowerTeam", tiempo: "0:27:12,640", diferencia: "+0:33.940", velocidad: "39,69 Km/h", categoria: "MASTER D" },
+                { puesto: 4, dorsal: 125, nombre: "Hugo Hernandez Saavedra", equipo: "Construcciones Zea", tiempo: "0:27:15,370", diferencia: "+0:36.670", velocidad: "39,62 Km/h", categoria: "MASTER D" },
+                { puesto: 5, dorsal: 126, nombre: "Wilson Hernandez Saavedra", equipo: "Construcciones Zea", tiempo: "0:27:21,770", diferencia: "+0:43.070", velocidad: "39,46 Km/h", categoria: "MASTER D" },
+                { puesto: 6, dorsal: 127, nombre: "Edgar Antonio Sanchez Rodríguez", equipo: "Construcciones Zea", tiempo: "0:27:39,030", diferencia: "+1:00.330", velocidad: "39,05 Km/h", categoria: "MASTER D" },
+                { puesto: 7, dorsal: 128, nombre: "Reinaldo de Jesus Gaviria Bermudez", equipo: "Construcciones Zea", tiempo: "0:27:52,360", diferencia: "+1:13.660", velocidad: "38,74 Km/h", categoria: "MASTER D" },
+                { puesto: 8, dorsal: 137, nombre: "Nelson Rosas Bayona", equipo: "Ciclo Master Boyaca Proingelan", tiempo: "0:28:11,130", diferencia: "+1:32.430", velocidad: "38,31 Km/h", categoria: "MASTER D" },
+                { puesto: 9, dorsal: 130, nombre: "Salvador Chaparro Merchan", equipo: "Carbones y Servicios Chaparro", tiempo: "0:28:19,830", diferencia: "+1:41.130", velocidad: "38,12 Km/h", categoria: "MASTER D" },
+                { puesto: 10, dorsal: 129, nombre: "Jose Zea Cogua", equipo: "Construcciones Zea", tiempo: "0:28:25,950", diferencia: "+1:47.250", velocidad: "37,98 Km/h", categoria: "MASTER D" },
+                { puesto: 11, dorsal: 134, nombre: "Jose Daniel Cabrejo Sanchez", equipo: "Ciclo Master Boyaca Club", tiempo: "0:28:52,610", diferencia: "+2:13.910", velocidad: "37,40 Km/h", categoria: "MASTER D" },
+                { puesto: 12, dorsal: 139, nombre: "Alberto Rodríguez", equipo: "Independiente", tiempo: "0:28:52,860", diferencia: "+2:14.160", velocidad: "37,39 Km/h", categoria: "MASTER D" },
+                { puesto: 13, dorsal: 145, nombre: "Alvaro Sierra Peña", equipo: "GELCHI", tiempo: "0:29:12,440", diferencia: "+2:33.740", velocidad: "36,97 Km/h", categoria: "MASTER D" },
+                { puesto: 14, dorsal: 156, nombre: "Carlos Alberto Mayorga", equipo: "Ciclo Master Boyaca Club", tiempo: "0:29:59,760", diferencia: "+3:21.060", velocidad: "36,00 Km/h", categoria: "MASTER D" },
+                { puesto: 15, dorsal: 133, nombre: "Fabio Torres Perez", equipo: "Universo Textil", tiempo: "0:30:14,510", diferencia: "+3:35.810", velocidad: "35,71 Km/h", categoria: "MASTER D" },
+                { puesto: 16, dorsal: 141, nombre: "Gustavo Antonio Mesa Montaña", equipo: "Arquitecto Gustavo Mesa", tiempo: "0:30:27,080", diferencia: "+3:48.380", velocidad: "35,46 Km/h", categoria: "MASTER D" },
+                { puesto: 17, dorsal: 140, nombre: "Julio Cesar Rodríguez Sanabria", equipo: "Santa Catalina", tiempo: "0:30:32,630", diferencia: "+3:53.930", velocidad: "35,35 Km/h", categoria: "MASTER D" },
+                { puesto: 18, dorsal: 144, nombre: "Jose Yesid Rodríguez", equipo: "Construcciones Zea", tiempo: "0:30:35,870", diferencia: "+3:57.170", velocidad: "35,29 Km/h", categoria: "MASTER D" },
+                { puesto: 19, dorsal: 121, nombre: "Luis Alejandro Ruiz", equipo: "AsokMaster Yopal", tiempo: "0:31:13,430", diferencia: "+4:34.730", velocidad: "34,58 Km/h", categoria: "MASTER D" },
+                { puesto: 20, dorsal: 143, nombre: "Pablo Matias Lopez Zanabria", equipo: "PAL PLUSS-LABORATORIO DE", tiempo: "0:32:32,470", diferencia: "+5:53.770", velocidad: "33,18 Km/h", categoria: "MASTER D" },
+
+                // MASTER E
+                { puesto: 1, dorsal: 153, nombre: "Julio Ramon Siachoque", equipo: "Construcciones Zea", tiempo: "0:28:42,350", diferencia: "--", velocidad: "37,62 Km/h", categoria: "MASTER E" },
+                { puesto: 2, dorsal: 165, nombre: "Edison dario Duarte", equipo: "San andres", tiempo: "0:28:45,580", diferencia: "+0:03.230", velocidad: "37,55 Km/h", categoria: "MASTER E" },
+                { puesto: 3, dorsal: 151, nombre: "Elisimo Gomez Duarte", equipo: "Latin Coal & Exponimer", tiempo: "0:29:49,140", diferencia: "+1:06.790", velocidad: "36,21 Km/h", categoria: "MASTER E" },
+                { puesto: 4, dorsal: 152, nombre: "Manuel Hernán Granados Perez", equipo: "Hospedaje el Corral Encuentro con la", tiempo: "0:30:30,930", diferencia: "+1:48.580", velocidad: "35,39 Km/h", categoria: "MASTER E" },
+                { puesto: 5, dorsal: 154, nombre: "Basilio Jiménez Soledad", equipo: "Ciclo Master Boyaca Club", tiempo: "0:30:39,680", diferencia: "+1:57.330", velocidad: "35,22 Km/h", categoria: "MASTER E" },
+                { puesto: 6, dorsal: 164, nombre: "Luis Alfredo Zorro Martinez", equipo: "AsokMaster Yopal", tiempo: "0:30:47,030", diferencia: "+2:04.680", velocidad: "35,08 Km/h", categoria: "MASTER E" },
+                { puesto: 7, dorsal: 160, nombre: "Manuel Alberto Pinto Socha", equipo: "Ciclo Master Boyaca - Construcciones", tiempo: "0:31:50,570", diferencia: "+3:08.220", velocidad: "33,91 Km/h", categoria: "MASTER E" },
+                { puesto: 8, dorsal: 136, nombre: "Mauro Cepeda Corredor", equipo: "Ciclo Master Boyaca Club", tiempo: "0:32:45,530", diferencia: "+4:03.180", velocidad: "32,96 Km/h", categoria: "MASTER E" },
+                { puesto: 9, dorsal: 158, nombre: "Omar Hernán Cardenas", equipo: "Cicloboy", tiempo: "0:32:59,080", diferencia: "+4:16.730", velocidad: "32,74 Km/h", categoria: "MASTER E" },
+                { puesto: 10, dorsal: 163, nombre: "Juan Guillermo Fonseca", equipo: "Enjoy Sport", tiempo: "0:33:20,380", diferencia: "+4:38.030", velocidad: "32,39 Km/h", categoria: "MASTER E" },
+                { puesto: 11, dorsal: 159, nombre: "José Mesa Chaparro", equipo: "EBSA", tiempo: "0:33:21,130", diferencia: "+4:38.780", velocidad: "32,38 Km/h", categoria: "MASTER E" },
+                { puesto: 12, dorsal: 155, nombre: "Fredy Alberto Salazar Manrique", equipo: "Ciclo Master Duitama", tiempo: "0:33:24,960", diferencia: "+4:42.610", velocidad: "32,31 Km/h", categoria: "MASTER E" },
+
+                // DAMAS MASTER
+                { puesto: 1, dorsal: 172, nombre: "Sofía Sanchez Avella", equipo: "S&G Bike Kings", tiempo: "", diferencia: "--", velocidad: "", categoria: "DAMAS MASTER" },
+                { puesto: 2, dorsal: 171, nombre: "Anelly Perez Parrado", equipo: "Abba", tiempo: "", diferencia: "", velocidad: "", categoria: "DAMAS MASTER" },
+                { puesto: 3, dorsal: 174, nombre: "Yady Fernanda Quijano Brand", equipo: "Ortoboy Sogamoso", tiempo: "", diferencia: "", velocidad: "", categoria: "DAMAS MASTER" },
+                { puesto: 4, dorsal: 175, nombre: "Claudia Milena Ortiz", equipo: "", tiempo: "", diferencia: "", velocidad: "", categoria: "DAMAS MASTER" }
+            ]
+        };
+
+        // Función para buscar resultados
+        function searchResults() {
+            const dorsal = document.getElementById('dorsal').value;
+            const name = document.getElementById('name').value.toUpperCase();
+            const category = document.getElementById('category').value;
+            const sponsor = document.getElementById('sponsor').value.toUpperCase();
+            
+            // Filtrar datos para cada tabla
+            const filteredGeneral = allData.general.filter(item => {
+                return (!dorsal || item.dorsal == dorsal) &&
+                       (!name || item.nombre.toUpperCase().includes(name)) &&
+                       (!category || item.categoria === category) &&
+                       (!sponsor || item.equipo.toUpperCase().includes(sponsor));
+            });
+            
+            const filteredEtapa1 = allData.etapa1.filter(item => {
+                return (!dorsal || item.dorsal == dorsal) &&
+                       (!name || item.nombre.toUpperCase().includes(name)) &&
+                       (!category || item.categoria === category) &&
+                       (!sponsor || item.equipo.toUpperCase().includes(sponsor));
+            });
+            
+            const filteredEtapa2 = allData.etapa2.filter(item => {
+                return (!dorsal || item.dorsal == dorsal) &&
+                       (!name || item.nombre.toUpperCase().includes(name)) &&
+                       (!category || item.categoria === category) &&
+                       (!sponsor || item.equipo.toUpperCase().includes(sponsor));
+            });
+            
+            // Mostrar resultados
+            displayResults(filteredGeneral, 'general-table');
+            displayResults(filteredEtapa1, 'etapa1-table');
+            displayResults(filteredEtapa2, 'etapa2-table');
+            
+            // Actualizar título y contador de resultados
+            document.getElementById('results-title').textContent = "Resultados de la Búsqueda";
+            document.getElementById('results-count').textContent = `${filteredGeneral.length} participantes encontrados`;
+        }
+        
+        // Función para mostrar todos los resultados
+        function showAllResults() {
+            clearFilters();
+            displayResults(allData.general, 'general-table');
+            displayResults(allData.etapa1, 'etapa1-table');
+            displayResults(allData.etapa2, 'etapa2-table');
+            
+            document.getElementById('results-title').textContent = "Todos los Participantes - Clasificación General";
+            document.getElementById('results-count').textContent = `${allData.general.length} participantes`;
+        }
+        
+        // Función para mostrar resultados en una tabla
+        function displayResults(data, tableId) {
+            const tableBody = document.querySelector(`#${tableId} tbody`);
+            tableBody.innerHTML = '';
+            
+            if (data.length === 0) {
+                const row = document.createElement('tr');
+                row.innerHTML = `<td colspan="8" class="no-results">No se encontraron resultados</td>`;
+                tableBody.appendChild(row);
+                return;
+            }
+            
+            data.forEach(item => {
+                const row = document.createElement('tr');
+                
+                // Determinar clase de badge según categoría
+                let badgeClass = '';
+                if (item.categoria === 'OPEN') badgeClass = 'badge-open';
+                else if (item.categoria === 'MASTER A') badgeClass = 'badge-master-a';
+                else if (item.categoria === 'MASTER B') badgeClass = 'badge-master-b';
+                else if (item.categoria === 'MASTER C') badgeClass = 'badge-master-c';
+                else if (item.categoria === 'MASTER D') badgeClass = 'badge-master-d';
+                else if (item.categoria === 'MASTER E') badgeClass = 'badge-master-e';
+                else if (item.categoria === 'DAMAS MASTER') badgeClass = 'badge-damas';
+                
+                if (tableId === 'general-table') {
+                    row.innerHTML = `
+                        <td>${item.puesto}</td>
+                        <td>${item.dorsal}</td>
+                        <td>${item.nombre}</td>
+                        <td>${item.equipo}</td>
+                        <td>${item.tiempoFinal}</td>
+                        <td>${item.diferencia}</td>
+                        <td><span class="category-badge ${badgeClass}">${item.categoria}</span></td>
+                    `;
+                } else if (tableId === 'etapa1-table') {
+                    row.innerHTML = `
+                        <td>${item.puesto}</td>
+                        <td>${item.dorsal}</td>
+                        <td>${item.nombre}</td>
+                        <td>${item.equipo}</td>
+                        <td>${item.vueltas}</td>
+                        <td>${item.tiempo}</td>
+                        <td>${item.velocidad}</td>
+                        <td><span class="category-badge ${badgeClass}">${item.categoria}</span></td>
+                    `;
+                } else if (tableId === 'etapa2-table') {
+                    row.innerHTML = `
+                        <td>${item.puesto}</td>
+                        <td>${item.dorsal}</td>
+                        <td>${item.nombre}</td>
+                        <td>${item.equipo}</td>
+                        <td>${item.tiempo}</td>
+                        <td>${item.diferencia}</td>
+                        <td>${item.velocidad}</td>
+                        <td><span class="category-badge ${badgeClass}">${item.categoria}</span></td>
+                    `;
+                }
+                
+                tableBody.appendChild(row);
+            });
+        }
+        
+        // Función para filtrar por categoría
+        function filterByCategory(category) {
+            document.getElementById('category').value = category;
+            
+            // Actualizar botones de categoría
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            if (category === '') {
+                document.querySelector('.category-btn.open').classList.add('active');
+            } else {
+                document.querySelector(`.category-btn.${category.toLowerCase().replace(' ', '-')}`).classList.add('active');
+            }
+            
+            searchResults();
+        }
+        
+        // Función para limpiar filtros
+        function clearFilters() {
+            document.getElementById('dorsal').value = '';
+            document.getElementById('name').value = '';
+            document.getElementById('category').value = '';
+            document.getElementById('sponsor').value = '';
+            
+            // Restablecer botones de categoría
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector('.category-btn.open').classList.add('active');
+        }
+        
+        // Función para exportar a CSV
+        function exportToCSV(tableId, filename) {
+            const table = document.getElementById(tableId);
+            let csv = [];
+            
+            // Obtener headers
+            const headers = [];
+            for (let i = 0; i < table.rows[0].cells.length; i++) {
+                headers.push(table.rows[0].cells[i].textContent);
+            }
+            csv.push(headers.join(','));
+            
+            // Obtener datos
+            for (let i = 1; i < table.rows.length; i++) {
+                const row = [];
+                for (let j = 0; j < table.rows[i].cells.length; j++) {
+                    row.push(table.rows[i].cells[j].textContent);
+                }
+                csv.push(row.join(','));
+            }
+            
+            // Descargar archivo
+            const csvString = csv.join('\n');
+            const link = document.createElement('a');
+            link.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csvString);
+            link.download = filename;
+            link.style.display = 'none';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+        
+        // Configurar pestañas
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remover clase active de todas las pestañas y contenidos
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // Agregar clase active a la pestaña clickeada
+                tab.classList.add('active');
+                
+                // Mostrar el contenido correspondiente
+                const tabId = tab.getAttribute('data-tab');
+                document.getElementById(`${tabId}-content`).classList.add('active');
+            });
+        });
+        
+        // Inicializar la aplicación
+        function initApp() {
+            showAllResults();
+        }
+        
+        // Iniciar cuando el documento esté listo
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
